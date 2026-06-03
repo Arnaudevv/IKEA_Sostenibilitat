@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ikea-text font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ikea-blue text-white font-display font-semibold px-6 py-3 rounded-xl
+           hover:bg-ikea-blue-dark transition-all duration-200 shadow-sm hover:shadow-md
+           active:scale-95 inline-flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-ikea-yellow text-ikea-text font-display font-semibold px-6 py-3 rounded-xl
+           hover:bg-ikea-yellow-dark transition-all duration-200 shadow-sm hover:shadow-md
+           active:scale-95 inline-flex items-center gap-2;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6
+           hover:shadow-md transition-shadow duration-200;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-display font-bold text-ikea-text mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-ikea-gray-dark text-lg mb-8;
+  }
+
+  .badge {
+    @apply text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide;
+  }
+
+  .badge-blue {
+    @apply badge bg-ikea-blue-light text-ikea-blue;
+  }
+
+  .badge-green {
+    @apply badge bg-ikea-green-light text-ikea-green;
+  }
+
+  .badge-yellow {
+    @apply badge bg-yellow-100 text-yellow-700;
+  }
+}
+
+/* Animació d'entrada */
+.fade-up-enter-active {
+  transition: all 0.5s ease-out;
+}
+.fade-up-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Scroll suau de la navbar */
+.nav-scrolled {
+  @apply shadow-md bg-white/95 backdrop-blur-sm;
+}
+
+/* Mobile chart container with proper responsive sizing */
+.chart-container {
+  position: relative;
+  width: 100%;
+  min-height: 250px;
+}
+
+.chart-container.md-height {
+  min-height: 320px;
+}
+
+/* Ensure charts resize properly */
+canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Icon visibility fix */
+.navbar-icon {
+  color: currentColor;
+  stroke-width: 2;
+}
